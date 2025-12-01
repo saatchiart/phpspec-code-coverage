@@ -51,8 +51,8 @@
     "require": {
         "php": ">= 7.3",
         "phpspec/phpspec": "dev-main",
-        "phpunit/php-code-coverage": "^9.2 || ^10.0 || ^11.0",
-        "phpunit/php-file-iterator": "^3.0 || ^4.0 || ^5.0"
+        "phpunit/php-code-coverage": "^12.5.0",
+        "phpunit/php-file-iterator": "^6.0.0"
     },
     "require-dev": {
         "phpstan/phpstan": "^1.5",
