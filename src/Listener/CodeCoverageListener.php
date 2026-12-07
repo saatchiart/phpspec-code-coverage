@@ -20,6 +20,7 @@ use PhpSpec\Event\ExampleEvent;
 use PhpSpec\Event\SuiteEvent;
 use SebastianBergmann\CodeCoverage\CodeCoverage;
 use SebastianBergmann\CodeCoverage\Report;
+use SebastianBergmann\CodeCoverage\Serialization\Serializer;
 use SebastianBergmann\FileIterator\Facade as FileIteratorFacade;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
@@ -109,10 +110,14 @@ class CodeCoverageListener implements EventSubscriberInterface
 
             if ($report instanceof Report\Text) {
                 $this->io->writeln(
-                    $report->process($this->coverage, $this->io->isDecorated())
+                    $report->process($this->coverage->getReport(), $this->io->isDecorated())
                 );
+            } elseif ($report instanceof Serializer) {
+                $report->serialize($this->options['output'][$format], $this->coverage);
+            } elseif ($report instanceof Report\Xml\Facade) {
+                $report->process($this->options['output'][$format], $this->coverage->getReport(), $this->coverage->getTests());
             } else {
-                $report->process($this->coverage, $this->options['output'][$format]);
+                $report->process($this->coverage->getReport(), $this->options['output'][$format]);
             }
         }
     }

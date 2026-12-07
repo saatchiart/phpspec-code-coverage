@@ -49,10 +49,10 @@
         }
     ],
     "require": {
-        "php": ">= 7.3",
+        "php": ">= 8.4",
         "phpspec/phpspec": "^8.4 || dev-main",
-        "phpunit/php-code-coverage": "^12.5.0",
-        "phpunit/php-file-iterator": "^6.0.0"
+        "phpunit/php-code-coverage": "^14.6.0",
+        "phpunit/php-file-iterator": "^7.0.0"
     },
     "require-dev": {
         "phpstan/phpstan": "^1.5",
