@@ -27,6 +27,7 @@ class CodeCoverageListenerSpec extends ObjectBehavior
 {
     public function let(ConsoleIO $io, Driver $driver)
     {
+        $driver->collectsHitCounts()->willReturn(false);
         $codeCoverage = new CodeCoverage($driver->getWrappedObject(), new Filter());
 
         $this->beConstructedWith($io, $codeCoverage, []);

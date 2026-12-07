@@ -100,12 +100,13 @@ class CodeCoverageExtension implements Extension
                 $options['show_only_summary'] = false;
             }
 
-            return $options;
+            // phpspec 8.4's container only holds objects
+            return new \ArrayObject($options);
         });
 
         $container->define('code_coverage.reports', static function (ServiceContainer $container) {
             /** @var array<string, mixed> $options */
-            $options = $container->get('code_coverage.options');
+            $options = $container->get('code_coverage.options')->getArrayCopy();
 
             $reports = [];
 
@@ -148,7 +149,7 @@ class CodeCoverageExtension implements Extension
 
             $container->setParam('code_coverage', $options);
 
-            return $reports;
+            return new \ArrayObject($reports);
         });
 
         $container->define('event_dispatcher.listeners.code_coverage', static function (ServiceContainer $container) {
@@ -163,7 +164,7 @@ class CodeCoverageExtension implements Extension
             $codeCoverage = $container->get('code_coverage');
 
             /** @var array<string, object> $codeCoverageReports */
-            $codeCoverageReports = $container->get('code_coverage.reports');
+            $codeCoverageReports = $container->get('code_coverage.reports')->getArrayCopy();
 
             $listener = new CodeCoverageListener($consoleIO, $codeCoverage, $codeCoverageReports, $skipCoverage);
             $listener->setOptions($container->getParam('code_coverage', []));
